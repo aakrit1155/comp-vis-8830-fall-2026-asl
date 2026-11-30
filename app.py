@@ -1,10 +1,13 @@
 import streamlit as st
 
+from assignment_01 import ui as assignment_01_ui
 from assignment_02 import ui as assignment_02_ui
 from assignment_03 import ui as assignment_03_ui
 from assignment_04 import ui as assignment_04_ui
+from assignment_05 import ui as assignment_05_ui
 from assignment_06 import ui as assignment_06_ui
 from assignment_07 import ui as assignment_07_ui
+from assignment_08 import ui as assignment_08_ui
 from styles import inject_styles
 
 st.set_page_config(
@@ -23,6 +26,13 @@ if "active_assignment" not in st.session_state:
 
 
 ASSIGNMENTS = [
+    {
+        "id": "assignment_01",
+        "name": "Module 01",
+        "desc": "Introduction to Computer Vision(Linear Algebra Problems)",
+        "icon": "➕✖️",
+        "active": True,
+    },
     {
         "id": "assignment_02",
         "name": "Module 02",
@@ -45,6 +55,13 @@ ASSIGNMENTS = [
         "active": True,
     },
     {
+        "id": "assignment_05",
+        "name": "Module 05",
+        "desc": "Video LLMs, Classroom Assignment",
+        "icon": "📷",
+        "active": True,
+    },
+    {
         "id": "assignment_06",
         "name": "Module 05, 06",
         "desc": "Optical Flow",
@@ -56,6 +73,13 @@ ASSIGNMENTS = [
         "name": "Module 07",
         "desc": "Stereo Vision ⚯",
         "icon": "🔭👀",
+        "active": True,
+    },
+    {
+        "id": "assignment_08",
+        "name": "Module 08",
+        "desc": "Final Project",
+        "icon": "🎓",
         "active": True,
     },
 ]
@@ -182,13 +206,19 @@ def show_hub():
 
 if st.session_state.active_assignment == "hub":
     show_hub()
+elif st.session_state.active_assignment == "assignment_01":
+    assignment_01_ui.render()
 elif st.session_state.active_assignment == "assignment_02":
     assignment_02_ui.render()
 elif st.session_state.active_assignment == "assignment_03":
     assignment_03_ui.render()
 elif st.session_state.active_assignment == "assignment_04":
     assignment_04_ui.render()
+elif st.session_state.active_assignment == "assignment_05":
+    assignment_05_ui.render()
 elif st.session_state.active_assignment == "assignment_06":
     assignment_06_ui.render()
 elif st.session_state.active_assignment == "assignment_07":
     assignment_07_ui.render()
+elif st.session_state.active_assignment == "assignment_08":
+    assignment_08_ui.render()

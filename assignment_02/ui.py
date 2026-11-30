@@ -4,6 +4,7 @@ from .calibration import calibration_render
 from .Implementation_Logic import render_theory
 from .projection import projection_render, render_validation_stats
 from .styles import inject_styles
+from .submission_document import render_submission_document
 
 
 def render():
@@ -46,6 +47,7 @@ def render():
             "📐 Question 2: 2D Object Dimensions",
             "📊 Question 3: Validation (>2m)",
             "📖 Question 4: Two-View Derivation",
+            "📄 Submission Document",
         ]
     )
 
@@ -65,3 +67,7 @@ def render():
     # ---------------- TAB 4: THEORY ----------------
     with tabs[3]:
         render_theory()
+
+    # ---------------- TAB 5: SUBMISSION DOCUMENT ----------------
+    with tabs[4]:
+        render_submission_document()

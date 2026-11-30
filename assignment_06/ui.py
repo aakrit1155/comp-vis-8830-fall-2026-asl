@@ -3,6 +3,7 @@ import streamlit as st
 from .optical_flow import render_optical_flow
 from .structure_from_motion import render_structure_from_motion
 from .styles import inject_styles
+from .submission_document import render_submission_document
 from .theory import render_theory
 
 
@@ -36,6 +37,7 @@ def render() -> None:
             "⏭️➡️ Question 1: Optical Flow",
             "🏔️ Question 2: Structure from Motion",
             "📐 Mathematical Theory",
+            "📄 Submission Document",
         ]
     )
 
@@ -47,3 +49,6 @@ def render() -> None:
 
     with tabs[2]:
         render_theory()
+
+    with tabs[3]:
+        render_submission_document()

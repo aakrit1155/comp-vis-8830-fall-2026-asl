@@ -3,6 +3,7 @@ import streamlit as st
 from assignment_02.styles import inject_styles
 
 from .blurring import render_blurring
+from .submission_document import render_submission_document
 from .theory import render_theory
 
 
@@ -32,6 +33,7 @@ def render():
         [
             "🔧 Question 1: Blurring",
             "📖 Question 2: Theory",
+            "📄 Submission Document",
         ]
     )
 
@@ -42,3 +44,7 @@ def render():
     # ---------------- TAB 2: Theory ----------------
     with tabs[1]:
         render_theory()
+
+    # ---------------- TAB 3: Submission Document ----------------
+    with tabs[2]:
+        render_submission_document()

@@ -4,6 +4,7 @@ from assignment_02.styles import inject_styles
 
 from .boundary_rgb import render_boundary_rgb
 from .boundary_thermal import render_boundary_thermal
+from .submission_document import render_submission_document
 from .theory import render_theory
 
 
@@ -34,6 +35,7 @@ def render():
             "😬 Question 1: Boundary RGB",
             "🌡️ Question 2: Boundary Thermal",
             "📖 Question 3: Theory",
+            "📄 Submission Document",
         ]
     )
 
@@ -48,3 +50,7 @@ def render():
     # ---------------- TAB 3: Theory ----------------
     with tabs[2]:
         render_theory()
+
+    # ---------------- TAB 4: Submission Document ----------------
+    with tabs[3]:
+        render_submission_document()
