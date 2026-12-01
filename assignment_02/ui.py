@@ -1,6 +1,9 @@
 import streamlit as st
 
+from video_loader import should_show_video_tab
+
 from .calibration import calibration_render
+from .demo_video import render_demo_video
 from .Implementation_Logic import render_theory
 from .projection import projection_render, render_validation_stats
 from .styles import inject_styles
@@ -9,6 +12,7 @@ from .submission_document import render_submission_document
 
 def render():
     inject_styles()
+    show_video = should_show_video_tab("assignment_02")
     st.button(
         "← Back to Assignment Hub",
         on_click=lambda: st.session_state.update({"active_assignment": "hub"}),
@@ -40,16 +44,16 @@ def render():
         """,
         unsafe_allow_html=True,
     )
-
-    tabs = st.tabs(
-        [
-            "🔧 Question 1: Calibration",
-            "📐 Question 2: 2D Object Dimensions",
-            "📊 Question 3: Validation (>2m)",
-            "📖 Question 4: Two-View Derivation",
-            "📄 Submission Document",
-        ]
-    )
+    tbs = [
+        "🔧 Question 1: Calibration",
+        "📐 Question 2: 2D Object Dimensions",
+        "📊 Question 3: Validation (>2m)",
+        "📖 Question 4: Two-View Derivation",
+        "📄 Submission Document",
+    ]
+    if show_video:
+        tbs.append("▶️ Demo Video")
+    tabs = st.tabs(tbs)
 
     # ---------------- TAB 1: CALIBRATION ----------------
     with tabs[0]:
@@ -71,3 +75,8 @@ def render():
     # ---------------- TAB 5: SUBMISSION DOCUMENT ----------------
     with tabs[4]:
         render_submission_document()
+
+    # ---------------- TAB 6: DEMO VIDEO ----------------
+    if show_video:
+        with tabs[5]:
+            render_demo_video()

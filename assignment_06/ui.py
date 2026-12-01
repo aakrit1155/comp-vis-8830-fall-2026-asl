@@ -1,5 +1,8 @@
 import streamlit as st
 
+from video_loader import should_show_video_tab
+
+from .demo_video import render_demo_video
 from .optical_flow import render_optical_flow
 from .structure_from_motion import render_structure_from_motion
 from .styles import inject_styles
@@ -9,6 +12,7 @@ from .theory import render_theory
 
 def render() -> None:
     inject_styles()
+    show_video = should_show_video_tab("assignment_06")
 
     st.button(
         "← Back to Assignment Hub",
@@ -31,15 +35,15 @@ def render() -> None:
         """,
         unsafe_allow_html=True,
     )
-
-    tabs = st.tabs(
-        [
-            "⏭️➡️ Question 1: Optical Flow",
-            "🏔️ Question 2: Structure from Motion",
-            "📐 Mathematical Theory",
-            "📄 Submission Document",
-        ]
-    )
+    tbs = [
+        "⏭️➡️ Question 1: Optical Flow",
+        "🏔️ Question 2: Structure from Motion",
+        "📐 Mathematical Theory",
+        "📄 Submission Document",
+    ]
+    if show_video:
+        tbs.append("▶️ Demo Video")
+    tabs = st.tabs(tbs)
 
     with tabs[0]:
         render_optical_flow()
@@ -52,3 +56,7 @@ def render() -> None:
 
     with tabs[3]:
         render_submission_document()
+
+    if show_video:
+        with tabs[4]:
+            render_demo_video()

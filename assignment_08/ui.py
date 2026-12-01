@@ -1,12 +1,15 @@
 import streamlit as st
 
 from assignment_02.styles import inject_styles
+from video_loader import should_show_video_tab
 
+from .demo_video import render_demo_video
 from .submission_document import render_submission_document
 
 
 def render():
     inject_styles()
+    show_video = should_show_video_tab("assignment_08")
     st.button(
         "← Back to Assignment Hub",
         on_click=lambda: st.session_state.update({"active_assignment": "hub"}),
@@ -26,13 +29,18 @@ def render():
         """,
         unsafe_allow_html=True,
     )
-
-    tabs = st.tabs(
-        [
-            "📄 Submission Document",
-        ]
-    )
+    tbs = [
+        "📄 Submission Document",
+    ]
+    if show_video:
+        tbs.append("▶️ Demo Video")
+    tabs = st.tabs(tbs)
 
     # ---------------- TAB 1: Blurring ----------------
     with tabs[0]:
         render_submission_document()
+
+        # ---------------- TAB 2: DEMO VIDEO ----------------
+        if show_video:
+            with tabs[1]:
+                render_demo_video()

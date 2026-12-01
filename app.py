@@ -9,6 +9,7 @@ from assignment_06 import ui as assignment_06_ui
 from assignment_07 import ui as assignment_07_ui
 from assignment_08 import ui as assignment_08_ui
 from styles import inject_styles
+from video_loader import load_video_config
 
 st.set_page_config(
     page_title="Computer Vision Hub",
@@ -23,6 +24,8 @@ if "dist_coeffs" not in st.session_state:
     st.session_state.dist_coeffs = None
 if "active_assignment" not in st.session_state:
     st.session_state.active_assignment = "hub"
+if "video_config" not in st.session_state:
+    st.session_state.video_config = load_video_config()
 
 
 ASSIGNMENTS = [
@@ -77,7 +80,7 @@ ASSIGNMENTS = [
     },
     {
         "id": "assignment_08",
-        "name": "Module 08",
+        "name": "Final Project",
         "desc": "Final Project",
         "icon": "🎓",
         "active": True,
